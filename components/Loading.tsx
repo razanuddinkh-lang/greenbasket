@@ -1,0 +1,1 @@
+export default function Loading({ label = "Loading your fresh picks…" }: { label?: string }) { return <div className="loading-screen"><span className="loader-mark">🥬</span><div className="loader-line"/><p>{label}</p></div>; }
