@@ -64,3 +64,72 @@
 @media(max-width:640px){.payment-method-editor{align-items:flex-start;flex-direction:column}.manager-admin-actions{min-width:145px}.registration-success{font-size:13px}}
 
 .integration-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:8px 0 4px}.integration-status-grid>div{display:flex;flex-direction:column;gap:7px;padding:15px;border:1px solid #e1e9df;border-radius:13px;background:#f8fbf7}.integration-status-grid b{color:#2d5638}.integration-status-grid span,.integration-status-grid small{font-size:12px;color:#657568;line-height:1.5}.integration-status-grid small{margin-top:3px}@media(max-width:800px){.integration-status-grid{grid-template-columns:1fr}}
+
+
+/* OPSONOR animated navbar menu */
+/* OPSONOR - Bright Orange to Bright Red Animation */
+.opsonor-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+
+  background: linear-gradient(
+    110deg,
+    #ff6a00 0%,
+    #ff2a00 100%,
+    #ff8c00 5%,
+    #ff0000 10%,
+    #ff4500 10%,
+    #ff6a00 5%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    opsonor-shine 3s linear infinite,
+    opsonor-glow 1.5s ease-in-out infinite alternate;
+
+  transition: transform 0.3s ease;
+}
+
+/* Continuous moving shine */
+@keyframes opsonor-shine {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* Strong orange-red glow without fading */
+@keyframes opsonor-glow {
+  from {
+    filter:
+      drop-shadow(0 0 4px #ff4500)
+      drop-shadow(0 0 7px #ff6a00);
+  }
+
+  to {
+    filter:
+      drop-shadow(0 0 8px #ff0000)
+      drop-shadow(0 0 15px #ff4500)
+      drop-shadow(0 0 22px #ff8c00);
+  }
+}
+
+/* Hover effect */
+.opsonor-menu:hover {
+  transform: scale(1.12);
+  filter:
+    drop-shadow(0 0 10px #ff0000)
+    drop-shadow(0 0 18px #ff4500)
+    drop-shadow(0 0 25px #ff8c00);
+}
