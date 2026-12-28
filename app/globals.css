@@ -105,7 +105,7 @@
 /* Continuous moving shine */
 @keyframes opsonor-shine {
   to {
-    background-position: 250% center;
+    background-position: 200% center;
   }
 }
 
