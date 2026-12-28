@@ -127,7 +127,7 @@
 
 /* Hover effect */
 .opsonor-menu:hover {
-  transform: scale(1.12);
+  transform: scale(1.5);
   filter:
     drop-shadow(0 0 10px #ff0000)
     drop-shadow(0 0 18px #ff4500)
