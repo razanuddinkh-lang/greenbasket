@@ -92,8 +92,8 @@
   background-size: 250% auto;
   background-clip: text;
   -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: greenyellow;
+  -webkit-text-fill-color: red;
 
   animation:
     opsonor-shine 3s linear infinite,
@@ -133,3 +133,4 @@
     drop-shadow(0 0 18px #ff4500)
     drop-shadow(0 0 25px #ff8c00);
 }
+
