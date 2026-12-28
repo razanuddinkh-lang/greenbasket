@@ -138,7 +138,7 @@ export default function Navbar() {
                 />
 
                 <span>{user.name.split(" ")[0]}</span>
-                <ChevronDown size={15} />
+                <ChevronDown size={16} />
               </button>
 
               {profileOpen && (
