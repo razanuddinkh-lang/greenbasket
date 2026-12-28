@@ -116,7 +116,7 @@ export default function Navbar() {
             className="cart-button"
             aria-label="Shopping cart"
           >
-            <ShoppingBasket size={20} />
+            <ShoppingBasket size={22} />
             <span>Cart</span>
             <b>{count}</b>
           </Link>
@@ -138,7 +138,7 @@ export default function Navbar() {
                 />
 
                 <span>{user.name.split(" ")[0]}</span>
-                <ChevronDown size={15} />
+                <ChevronDown size={16} />
               </button>
 
               {profileOpen && (
