@@ -116,7 +116,7 @@ export default function Navbar() {
             className="cart-button"
             aria-label="Shopping cart"
           >
-            <ShoppingBasket size={20} />
+            <ShoppingBasket size={22} />
             <span>Cart</span>
             <b>{count}</b>
           </Link>
