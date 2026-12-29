@@ -6,6 +6,7 @@ import { Eye, EyeOff, Leaf, UserRound, Mail, Image as ImageIcon, LockKeyhole, St
 import { toast } from "sonner";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/AuthContext";
 
 type RegistrationForm = { name: string; email: string; photoURL: string; password: string; role: "customer" | "manager"; storeName: string };
 
@@ -21,6 +22,7 @@ function RegisterForm() {
   const [managerApplication, setManagerApplication] = useState(false);
   const [resendBusy, setResendBusy] = useState(false);
   const router = useRouter();
+  const { refreshUser } = useAuth();
 
   useEffect(() => {
     if (!photoFile) { setPhotoPreview(""); return; }
@@ -102,6 +104,7 @@ function RegisterForm() {
         return;
       }
       localStorage.setItem("gb_token", result.token);
+      await refreshUser();
       toast.success("Welcome to GreenBasket!");
       router.replace("/dashboard");
     } catch (error) { toast.error(error instanceof Error ? error.message : "Google sign-up failed"); }
@@ -125,7 +128,7 @@ function RegisterForm() {
       <button disabled={busy || imageBusy} className="btn btn-primary auth-submit">{imageBusy ? "Uploading photo…" : busy ? "Creating account…" : form.role === "manager" ? "Submit manager application" : "Create account"}<ArrowRight size={17}/></button>
     </form>
     <div className="auth-divider"><span/>or sign up with<span/></div>
-    <div className="google-slot">{process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}><GoogleLogin onSuccess={result => void googleSuccess(result.credential)} onError={() => toast.error("Google sign-in failed")}/></GoogleOAuthProvider> : <button className="google-placeholder" onClick={() => toast.info("Add NEXT_PUBLIC_GOOGLE_CLIENT_ID and GOOGLE_CLIENT_ID to enable Google sign-in.")}>G <span>Continue with Google</span></button>}</div>
+    <div className="google-slot">{process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}><GoogleLogin onSuccess={result => void googleSuccess(result.credential)} onError={() => toast.error("Google sign-in failed. Confirm this site origin is listed under Authorized JavaScript origins for the OAuth client in Google Cloud Console.")}/></GoogleOAuthProvider> : <button className="google-placeholder" onClick={() => toast.info("Add NEXT_PUBLIC_GOOGLE_CLIENT_ID and GOOGLE_CLIENT_ID to enable Google sign-in.")}>G <span>Continue with Google</span></button>}</div>
     <p className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></p>
   </div>;
 }
