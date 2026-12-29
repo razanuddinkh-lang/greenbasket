@@ -66,8 +66,7 @@
 .integration-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:8px 0 4px}.integration-status-grid>div{display:flex;flex-direction:column;gap:7px;padding:15px;border:1px solid #e1e9df;border-radius:13px;background:#f8fbf7}.integration-status-grid b{color:#2d5638}.integration-status-grid span,.integration-status-grid small{font-size:12px;color:#657568;line-height:1.5}.integration-status-grid small{margin-top:3px}@media(max-width:800px){.integration-status-grid{grid-template-columns:1fr}}
 
 
-/* OPSONOR animated navbar menu */
-/* OPSONOR - Bright Orange to Bright Red Animation */
+/* OPSONOR animated navbar menu — solid red letters with prismatic light dispersion */
 .opsonor-menu {
   display: inline-flex;
   align-items: center;
@@ -78,59 +77,130 @@
   font-size: 14px;
   font-weight: 900;
   letter-spacing: 1.5px;
-
-  background: linear-gradient(
-    110deg,
-    #ff6a00 5%,
-    #ff2a00 100%,
-    #ff8c00 5%,
-    #ff0000 10%,
-    #ff4500 10%,
-    #ff6a00 5%
-  );
-
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: greenyellow;
-  -webkit-text-fill-color: red;
-
-  animation:
-    opsonor-shine 3s linear infinite,
-    opsonor-glow 1.5s ease-in-out infinite alternate;
-
-  transition: transform 0.3s ease;
+  color: #ff0000;
+  -webkit-text-fill-color: #ff0000;
+  text-shadow:
+    0 0 5px rgba(255, 0, 0, 0.55),
+    0 0 12px rgba(255, 60, 0, 0.3);
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
 
-/* Continuous moving shine */
-@keyframes opsonor-shine {
+.opsonor-menu > span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Prismatic dispersion: a rainbow copy sits behind the solid red letters */
+.opsonor-menu::after {
+  content: "OPSONOR";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #ff1744, #ff6d00, #ffd600, #00e676, #00e5ff, #2979ff, #aa00ff, #ff1744
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: blur(1.3px) saturate(1.6);
+  animation:
+    opsonor-disperse 2.4s ease-in-out infinite,
+    opsonor-spectrum 3s linear infinite;
+}
+
+/* Rotating soft rainbow aura behind the word */
+.opsonor-menu::before {
+  content: "";
+  position: absolute;
+  inset: -8px -13px;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 23, 68, 0.75),
+    rgba(255, 109, 0, 0.7),
+    rgba(255, 214, 0, 0.65),
+    rgba(0, 230, 118, 0.65),
+    rgba(0, 229, 255, 0.7),
+    rgba(41, 121, 255, 0.7),
+    rgba(170, 0, 255, 0.7),
+    rgba(255, 23, 68, 0.75)
+  );
+  filter: blur(9px) saturate(1.5);
+  opacity: 0.5;
+  animation:
+    opsonor-aura-spin 3.2s linear infinite,
+    opsonor-aura-breathe 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes opsonor-disperse {
+  0%, 100% {
+    transform: translate(-1.4px, 0) scale(1.02);
+    filter: blur(1.2px) saturate(1.5);
+  }
+  25% {
+    transform: translate(1.4px, -1px) scale(1.04);
+    filter: blur(1.8px) saturate(1.9);
+  }
+  50% {
+    transform: translate(1px, 1px) scale(1.02);
+    filter: blur(1.3px) saturate(1.6);
+  }
+  75% {
+    transform: translate(-1px, -0.6px) scale(1.05);
+    filter: blur(2px) saturate(2);
+  }
+}
+
+@keyframes opsonor-spectrum {
   to {
     background-position: 200% center;
   }
 }
 
-/* Strong orange-red glow without fading */
-@keyframes opsonor-glow {
-  from {
-    filter:
-      drop-shadow(0 0 4px #ff4500)
-      drop-shadow(0 0 7px #ff6a00);
-  }
-
+@keyframes opsonor-aura-spin {
   to {
-    filter:
-      drop-shadow(0 0 8px #ff0000)
-      drop-shadow(0 0 15px #ff4500)
-      drop-shadow(0 0 22px #ff8c00);
+    transform: rotate(360deg);
   }
 }
 
-/* Hover effect */
+@keyframes opsonor-aura-breathe {
+  from {
+    opacity: 0.38;
+  }
+  to {
+    opacity: 0.62;
+  }
+}
+
+/* Hover effect: stronger dispersion, red fill unchanged */
 .opsonor-menu:hover {
-  transform: scale(1.8);
-  filter:
-    drop-shadow(0 0 10px #ff0000)
-    drop-shadow(0 0 18px #ff4500)
-    drop-shadow(0 0 25px #ff8c00);
+  transform: scale(1.35);
+  text-shadow:
+    0 0 7px rgba(255, 0, 0, 0.8),
+    0 0 16px rgba(255, 60, 0, 0.5);
+}
+
+.opsonor-menu:hover::before {
+  opacity: 0.78;
+}
+
+.opsonor-menu:hover::after {
+  filter: blur(1.8px) saturate(2.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opsonor-menu::before,
+  .opsonor-menu::after {
+    animation: none;
+  }
 }
 
